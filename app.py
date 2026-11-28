@@ -1,13 +1,18 @@
-
+from notifications import send_emergency_alert
 from flask import Flask, jsonify, render_template, request
 from database import (
     init_db,
     add_emergency_contact,
     get_emergency_contacts,
-    delete_emergency_contact
+    delete_emergency_contact,
+    create_emergency,
+    get_emergency,
+    save_location,
+    log_notification
 )
 from datetime import datetime, timezone
 import sqlite3
+import math
 
 app = Flask(__name__)
 
@@ -69,7 +74,6 @@ def add_contact():
     phone = data.get("phone")
     relationship = data.get("relationship", "")
 
-    # Validate input
     if not isinstance(name, str) or not name.strip():
         return jsonify({
             "success": False,
@@ -159,6 +163,143 @@ def remove_contact(contact_id):
         "success": True,
         "message": "Emergency contact deleted successfully"
     }), 200
+
+
+# --------------------------------
+# SIMULATE EMERGENCY ALERTS
+
+
+
+@app.route("/api/sos", methods=["POST"])
+def trigger_sos():
+
+    data = request.get_json(silent=True) or {}
+
+    reason = data.get("reason")
+    latitude = data.get("latitude")
+    longitude = data.get("longitude")
+
+    # Validate emergency reason
+
+    if not isinstance(reason, str) or not reason.strip():
+
+        return jsonify({
+            "success": False,
+            "message": "Emergency reason is required"
+        }), 400
+
+    reason = reason.strip()
+
+    if len(reason) > 500:
+
+        return jsonify({
+            "success": False,
+            "message": "Emergency reason is too long"
+        }), 400
+
+    # Validate GPS coordinates
+
+    if (
+        isinstance(latitude, bool)
+        or isinstance(longitude, bool)
+        or not isinstance(latitude, (int, float))
+        or not isinstance(longitude, (int, float))
+        or not math.isfinite(latitude)
+        or not math.isfinite(longitude)
+    ):
+
+        return jsonify({
+            "success": False,
+            "message": "Valid GPS coordinates are required"
+        }), 400
+
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+
+        return jsonify({
+            "success": False,
+            "message": "GPS coordinates are out of range"
+        }), 400
+
+    created_at = datetime.now(timezone.utc).isoformat()
+
+    try:
+
+        # 1. Save emergency in database
+
+        emergency_id = create_emergency(
+            reason,
+            latitude,
+            longitude,
+            created_at,
+            "active",
+            "simulated"
+        )
+
+        # 2. Save GPS location
+
+        save_location(
+            emergency_id,
+            None,
+            latitude,
+            longitude,
+            created_at
+        )
+
+        # 3. Prepare emergency information
+
+        emergency = {
+            "id": emergency_id,
+            "reason": reason,
+            "latitude": latitude,
+            "longitude": longitude
+        }
+
+        # 4. Retrieve saved emergency contacts
+
+        contacts = get_emergency_contacts()
+
+        # 5. Generate simulated alerts
+
+        notifications = send_emergency_alert(
+            contacts,
+            emergency
+        )
+
+        # 6. Save notification logs
+
+        for notification in notifications:
+
+            log_notification(
+                emergency_id,
+                None,
+                notification["phone"],
+                notification["message"],
+                "simulated",
+                created_at
+            )
+
+        # 7. Return SOS response
+
+        return jsonify({
+            "success": True,
+            "message": "Emergency recorded successfully",
+            "emergency_id": emergency_id,
+            "status": "active",
+            "notification_status": (
+                "simulated" if contacts else "no_contacts"
+            ),
+            "contacts_notified": len(notifications),
+            "notifications": notifications
+        }), 201
+
+    except sqlite3.Error:
+
+        app.logger.exception("SOS database operation failed")
+
+        return jsonify({
+            "success": False,
+            "message": "Database error while recording emergency"
+        }), 500
 
 
 # --------------------------------
