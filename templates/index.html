@@ -165,26 +165,63 @@
                     </button>
                 </article>
                 <!-- CONTACTS -->
-                <article class="feature-card" id="contacts">
-                    <div class="card-top">
-                        <div class="feature-icon peach">♡</div>
-                        <span class="coming-status">PREVIEW</span>
-                    </div>
-                    <h3>Trusted Contacts</h3>
-                    <p>
-                        Keep your emergency contacts organised
-                        and accessible whenever needed.
-                    </p>
-                    <div class="contact-placeholder">
-                        <span class="mini-avatar">1</span>
-                        <span class="mini-avatar">2</span>
-                        <span class="mini-avatar">3</span>
-                        <small>Emergency contact list</small>
-                    </div>
-                    <button class="text-button">
-                        Manage contacts →
-                    </button>
-                </article>
+                
+<!-- CONTACTS -->
+<article class="feature-card" id="contacts">
+    <div class="card-top">
+        <div class="feature-icon peach">♡</div>
+        <span class="coming-status">ACTIVE</span>
+    </div>
+
+    <h3>Trusted Contacts</h3>
+
+    <p>
+        Add and manage your trusted emergency contacts.
+        They can be included in your emergency alerts.
+    </p>
+
+    <!-- CONTACT FORM -->
+    <form id="contactForm">
+        <input
+            type="text"
+            id="contactName"
+            placeholder="Contact name"
+            maxlength="100"
+            required
+        >
+
+        <input
+            type="tel"
+            id="contactPhone"
+            placeholder="Phone number"
+            maxlength="20"
+            required
+        >
+
+        <input
+            type="text"
+            id="contactRelationship"
+            placeholder="Relationship (e.g. Friend)"
+            maxlength="50"
+        >
+
+        <button type="submit" class="text-button">
+            + Add Emergency Contact
+        </button>
+    </form>
+
+    <!-- SAVED CONTACTS -->
+    <div class="saved-contacts">
+        <h4>Saved Contacts</h4>
+
+        <div id="contactList">
+            Loading contacts...
+        </div>
+    </div>
+
+    <p id="contactMessage" role="status"></p>
+</article>
+
                 <!-- NEARBY ASSISTANCE -->
                 <article class="feature-card" id="assistance">
                     <div class="card-top">

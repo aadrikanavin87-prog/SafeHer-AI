@@ -289,6 +289,150 @@ function stopVoiceMonitoring() {
     document.querySelector(".voice-status").innerHTML =
         '<span class="status-dot grey"></span> Voice monitoring not started';
 }
-// ========================================
-// END OF SAFEHER AI JAVASCRIPT
-// ========================================
+
+
+ // ========================================
+ // 11. EMERGENCY CONTACTS FUNCTIONALITY
+ // ========================================
+
+ const contactForm = document.getElementById("contactForm");
+ const contactList = document.getElementById("contactList");
+ const contactMessage = document.getElementById("contactMessage");
+
+ // Display messages
+ function showContactMessage(message, isError = false) {
+     contactMessage.textContent = message;
+     contactMessage.style.color = isError ? "red" : "green";
+ }
+
+ // Load saved contacts from Flask
+ async function loadContacts() {
+     try {
+         const response = await fetch("/api/contacts");
+         const result = await response.json();
+
+         if (!response.ok || !result.success) {
+             throw new Error(result.message || "Unable to load contacts.");
+         }
+
+         contactList.innerHTML = "";
+
+         if (!result.contacts || result.contacts.length === 0) {
+             contactList.textContent = "No emergency contacts added yet.";
+             return;
+         }
+
+         result.contacts.forEach(contact => {
+             const item = document.createElement("div");
+             item.className = "saved-contact-item";
+
+             const details = document.createElement("div");
+
+             const name = document.createElement("strong");
+             name.textContent = contact.name;
+
+             const phone = document.createElement("p");
+             phone.textContent = contact.phone;
+
+             const relationship = document.createElement("small");
+             relationship.textContent = contact.relationship || "Contact";
+
+             details.append(name, phone, relationship);
+
+             const deleteButton = document.createElement("button");
+             deleteButton.type = "button";
+             deleteButton.textContent = "Delete";
+             deleteButton.className = "text-button";
+
+             deleteButton.addEventListener("click", () => {
+                 deleteContact(contact.id);
+             });
+
+             item.append(details, deleteButton);
+             contactList.appendChild(item);
+         });
+
+     } catch (error) {
+         console.error("Contact loading error:", error);
+         contactList.textContent = "Unable to load contacts.";
+     }
+ }
+
+ // Add a contact
+ if (contactForm) {
+     contactForm.addEventListener("submit", async function(event) {
+         event.preventDefault();
+
+         const contact = {
+             name: document.getElementById("contactName").value.trim(),
+             phone: document.getElementById("contactPhone").value.trim(),
+             relationship: document.getElementById("contactRelationship").value.trim()
+         };
+
+         try {
+             const response = await fetch("/api/contacts", {
+                 method: "POST",
+                 headers: {
+                     "Content-Type": "application/json"
+                 },
+                 body: JSON.stringify(contact)
+             });
+
+             const result = await response.json();
+
+             if (!response.ok || !result.success) {
+                 throw new Error(result.message || "Unable to add contact.");
+             }
+
+             showContactMessage("Contact added successfully!");
+             contactForm.reset();
+             await loadContacts();
+
+         } catch (error) {
+             console.error("Add contact error:", error);
+             showContactMessage(error.message, true);
+         }
+     });
+ }
+
+ // Delete a contact
+ async function deleteContact(contactId) {
+     if (!confirm("Are you sure you want to delete this contact?")) {
+         return;
+     }
+
+     try {
+         const response = await fetch(`/api/contacts/${contactId}`, {
+             method: "DELETE"
+         });
+
+         const result = await response.json();
+
+         if (!response.ok || !result.success) {
+             throw new Error(result.message || "Unable to delete contact.");
+         }
+
+         showContactMessage("Contact deleted successfully!");
+         await loadContacts();
+
+     } catch (error) {
+         console.error("Delete contact error:", error);
+         showContactMessage(error.message, true);
+     }
+ }
+
+ // Load contacts when dashboard opens
+ if (contactList) {
+     loadContacts();
+ }
+
+
+
+
+
+
+
+
+
+
+
