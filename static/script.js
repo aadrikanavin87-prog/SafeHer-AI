@@ -9,21 +9,31 @@ const locationButton = document.getElementById("locationButton");
 let recognition = null;
 let isListening = false;
 let currentLocation = null;
+let lastDistressTime = 0;
+const DISTRESS_COOLDOWN = 10000; // 10 seconds
+
 // 3. DISTRESS KEYWORDS
 const distressKeywords = [
     "help me",
+    "help",
     "save me",
     "i am in danger",
+    "i'm in danger",
+    "im in danger",
     "someone is following me",
     "i need help",
     "emergency",
     "leave me alone",
     "call the police",
     "stop following me",
-    "please help"
+    "please help",
+    "i am scared",
+    "i'm scared",
+    "im scared",
+    "don't hurt me",
+    "let me go",
+    "get away from me"
 ];
-// 4. SOS FUNCTIONALITY
-
 
 // 4. SOS FUNCTIONALITY
 
@@ -184,14 +194,25 @@ if (SpeechRecognition) {
     recognition.interimResults = false;
     recognition.lang = "en-IN";
     // When microphone receives speech
-    recognition.onresult = function (event) {
-        const latestResult =
-            event.results[event.results.length - 1];
-        const spokenText =
-            latestResult[0].transcript.toLowerCase().trim();
-        console.log("Recognised speech:", spokenText);
-        detectDistress(spokenText);
-    };
+    
+
+recognition.onresult = function (event) {
+    const latestResult = event.results[event.results.length - 1];
+
+    const spokenText = latestResult[0].transcript
+        .toLowerCase()
+        .trim();
+
+    const confidence = latestResult[0].confidence;
+
+    console.log("Recognised speech:", spokenText);
+    console.log("Speech confidence:", confidence);
+
+    // Temporarily process all recognised speech
+    detectDistress(spokenText);
+};
+
+
     // Handle microphone errors
     recognition.onerror = function (event) {
         console.error("Speech recognition error:", event.error);
@@ -223,25 +244,39 @@ if (SpeechRecognition) {
 // ========================================
 // 8. DETECT DISTRESS KEYWORDS
 // ========================================
+
 function detectDistress(text) {
-    const detectedKeyword = distressKeywords.find(
-        keyword => text.includes(keyword)
+    const normalizedText = text.toLowerCase().replace(/[.,!?]/g, "").trim();
+
+    const detectedKeyword = distressKeywords.find(keyword =>
+        normalizedText.includes(keyword)
     );
-    if (detectedKeyword) {
-        stopVoiceMonitoring();
-        alert(
-            "POTENTIAL DISTRESS SIGNAL DETECTED!\n\n" +
-            "Recognised speech: " + text +
-            "\n\nPlease confirm whether you need emergency assistance."
-        );
-        const confirmEmergency = confirm(
-            "Do you need emergency assistance?"
-        );
-        if (confirmEmergency) {
-            activateEmergency("AI Voice Detection");
-        }
+
+    if (!detectedKeyword) {
+        return;
     }
+
+    // Prevent repeated alerts within 10 seconds
+    const currentTime = Date.now();
+
+    if (currentTime - lastDistressTime < DISTRESS_COOLDOWN) {
+        return;
+    }
+
+    lastDistressTime = currentTime;
+
+    stopVoiceMonitoring();
+
+    alert(
+        "POTENTIAL DISTRESS SIGNAL DETECTED!\n\n" +
+        "Recognised speech: " + normalizedText +
+        "\nDetected phrase: " + detectedKeyword +
+        "\n\nPlease confirm whether you need emergency assistance."
+    );
+
+    activateEmergency("AI Voice Detection");
 }
+
 // ========================================
 // 9. START VOICE MONITORING
 // ========================================
