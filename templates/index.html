@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer AI | Your Safety, Our Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SafeHer<span> AI</span></h2>
+                <p>YOUR PERSONAL SAFETY SPACE</p>
+            </div>
+        </div>
+        <div class="nav-label">MENU</div>
+        <nav>
+            <a href="#" class="nav-item active">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="#voice" class="nav-item">
+                <span>◉</span> AI Voice Detection
+            </a>
+            <a href="#location" class="nav-item">
+                <span>⌖</span> My Location
+            </a>
+            <a href="#contacts" class="nav-item">
+                <span>♧</span> Emergency Contacts
+            </a>
+            <a href="#assistance" class="nav-item">
+                <span>✚</span> Nearby Assistance
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">♡</div>
+                <h3>Your safety matters.</h3>
+                <p>Stay aware. Stay connected. Stay safe.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <h4>My Safety Profile</h4>
+                    <p>Personal dashboard</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div>
+                <p class="date-label">YOUR PERSONAL SAFETY DASHBOARD</p>
+                <h1>Hello, <span>there!</span></h1>
+            </div>
+            <div class="top-status">
+                <span class="status-dot"></span>
+                Safety dashboard ready
+            </div>
+        </header>
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+            <div class="welcome-text">
+                <span class="eyebrow">✦ YOUR SAFETY, OUR INTELLIGENCE</span>
+                <h2>Confidence begins<br>with feeling safe.</h2>
+                <p>
+                    Your personal safety companion, designed to
+                    keep help closer whenever you need it.
+                </p>
+                <a href="#voice" class="banner-button">
+                    Explore safety features →
+                </a>
+            </div>
+            <div class="welcome-art">
+                <div class="art-circle">
+                    <span>♡</span>
+                </div>
+                <div class="art-caption">
+                    <span>✦</span> A little more safety, every day.
+                </div>
+            </div>
+        </section>
+        <!-- SOS SECTION -->
+        <section class="sos-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EMERGENCY RESPONSE</p>
+                    <h2>Need immediate help?</h2>
+                </div>
+                <span class="manual-label">MANUAL SOS</span>
+            </div>
+            <div class="sos-card">
+                <div class="sos-info">
+                    <h3>We're here when you need us.</h3>
+                    <p>
+                        Activate an emergency alert to prepare
+                        your location and notify your trusted contacts.
+                    </p>
+                    <div class="sos-note">
+                        <span>ⓘ</span>
+                        Use only in a genuine emergency.
+                    </div>
+                </div>
+                <button class="sos-button" id="sosButton">
+                    <span class="sos-icon">!</span>
+                    <strong>SOS</strong>
+                    <small>GET HELP NOW</small>
+                </button>
+            </div>
+        </section>
+        <!-- FEATURE CARDS -->
+        <section class="features-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SMART PROTECTION</p>
+                    <h2>Your safety tools</h2>
+                </div>
+            </div>
+            <div class="feature-grid">
+                <!-- VOICE DETECTION -->
+                <article class="feature-card voice-card" id="voice">
+                    <div class="card-top">
+                        <div class="feature-icon purple">◉</div>
+                        <span class="coming-status">PREVIEW</span>
+                    </div>
+                    <h3>AI Voice Detection</h3>
+                    <p>
+                        Intelligent voice monitoring to identify
+                        predefined distress phrases.
+                    </p>
+                    <div class="voice-status">
+                        <span class="status-dot grey"></span>
+                        Voice monitoring not started
+                    </div>
+                    <button class="text-button" id="voiceButton">
+                        Start voice monitoring →
+                    </button>
+                </article>
+                <!-- LOCATION -->
+                <article class="feature-card" id="location">
+                    <div class="card-top">
+                        <div class="feature-icon green">⌖</div>
+                        <span class="coming-status">PREVIEW</span>
+                    </div>
+                    <h3>My Location</h3>
+                    <p>
+                        Access your current location and
+                        prepare a location-sharing link.
+                    </p>
+                    <div class="location-placeholder">
+                        <span>⌖</span>
+                        <div>
+                            <strong>Location not fetched</strong>
+                            <small>Awaiting permission</small>
+                        </div>
+                    </div>
+                    <button class="text-button" id="locationButton">
+                        View my location →
+                    </button>
+                </article>
+                <!-- CONTACTS -->
+                <article class="feature-card" id="contacts">
+                    <div class="card-top">
+                        <div class="feature-icon peach">♡</div>
+                        <span class="coming-status">PREVIEW</span>
+                    </div>
+                    <h3>Trusted Contacts</h3>
+                    <p>
+                        Keep your emergency contacts organised
+                        and accessible whenever needed.
+                    </p>
+                    <div class="contact-placeholder">
+                        <span class="mini-avatar">1</span>
+                        <span class="mini-avatar">2</span>
+                        <span class="mini-avatar">3</span>
+                        <small>Emergency contact list</small>
+                    </div>
+                    <button class="text-button">
+                        Manage contacts →
+                    </button>
+                </article>
+                <!-- NEARBY ASSISTANCE -->
+                <article class="feature-card" id="assistance">
+                    <div class="card-top">
+                        <div class="feature-icon blue">✚</div>
+                        <span class="coming-status">PREVIEW</span>
+                    </div>
+                    <h3>Nearby Assistance</h3>
+                    <p>
+                        Discover nearby police stations and
+                        hospitals through location services.
+                    </p>
+                    <div class="assistance-tags">
+                        <span>♙ Police</span>
+                        <span>✚ Hospitals</span>
+                    </div>
+                    <button class="text-button">
+                        Explore assistance →
+                    </button>
+                </article>
+            </div>
+        </section>
+        <!-- BOTTOM INFORMATION -->
+        <section class="bottom-section">
+            <div class="bottom-card">
+                <div class="bottom-icon">✦</div>
+                <div>
+                    <h3>Smart assistance, one step closer.</h3>
+                    <p>
+                        Voice intelligence, emergency alerts and
+                        location-based support in one place.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <span>SafeHer AI © 2026</span>
+            <span>Technology that cares. Safety that empowers.</span>
+        </footer>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
