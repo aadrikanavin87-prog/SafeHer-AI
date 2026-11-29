@@ -461,6 +461,107 @@ function stopVoiceMonitoring() {
      loadContacts();
  }
 
+// ========================================
+// SAFEHER AI - NEARBY ASSISTANCE
+// ========================================
+
+const findNearbyBtn = document.getElementById("findNearbyBtn");
+const locationStatus = document.getElementById("locationStatus");
+const nearbyCards = document.querySelectorAll(".nearby-card");
+
+let nearbyUserLocation = null;
+
+// GET USER LOCATION
+function getNearbyLocation() {
+
+    if (!navigator.geolocation) {
+        locationStatus.textContent =
+            "Geolocation is not supported by your browser.";
+        return;
+    }
+
+    locationStatus.textContent = "Detecting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            nearbyUserLocation = {
+                latitude: latitude,
+                longitude: longitude
+            };
+
+            locationStatus.textContent =
+                "Location detected successfully! Choose a service below.";
+
+            findNearbyBtn.textContent = "✓ Location Detected";
+
+        },
+
+        function(error) {
+
+            if (error.code === error.PERMISSION_DENIED) {
+                locationStatus.textContent =
+                    "Location permission denied. Please allow location access.";
+            } else if (error.code === error.POSITION_UNAVAILABLE) {
+                locationStatus.textContent =
+                    "Your location is currently unavailable.";
+            } else {
+                locationStatus.textContent =
+                    "Location request timed out. Please try again.";
+            }
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+
+    );
+}
+// FIND NEARBY SERVICES
+function openNearbyPlace(place) {
+
+    if (!nearbyUserLocation) {
+        locationStatus.textContent =
+            "Please detect your location first.";
+        return;
+    }
+
+    const { latitude, longitude } = nearbyUserLocation;
+
+    const query = encodeURIComponent(
+        place + " near " + latitude + "," + longitude
+    );
+
+    const mapsURL =
+        "https://www.google.com/maps/search/?api=1&query=" + query;
+
+    window.open(mapsURL, "_blank", "noopener,noreferrer");
+}
+// BUTTON EVENT
+if (findNearbyBtn) {
+    findNearbyBtn.addEventListener("click", getNearbyLocation);
+}
+// SERVICE BUTTON EVENTS
+nearbyCards.forEach(function(card) {
+
+    card.addEventListener("click", function() {
+
+        const place = card.dataset.place;
+
+        openNearbyPlace(place);
+
+    });
+
+});
+
+
 
 
 

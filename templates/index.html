@@ -222,27 +222,47 @@
     <p id="contactMessage" role="status"></p>
 </article>
 
-                <!-- NEARBY ASSISTANCE -->
-                <article class="feature-card" id="assistance">
-                    <div class="card-top">
-                        <div class="feature-icon blue">✚</div>
-                        <span class="coming-status">PREVIEW</span>
-                    </div>
-                    <h3>Nearby Assistance</h3>
-                    <p>
-                        Discover nearby police stations and
-                        hospitals through location services.
-                    </p>
-                    <div class="assistance-tags">
-                        <span>♙ Police</span>
-                        <span>✚ Hospitals</span>
-                    </div>
-                    <button class="text-button">
-                        Explore assistance →
-                    </button>
-                </article>
-            </div>
-        </section>
+    
+<!-- NEARBY ASSISTANCE SECTION -->
+<section class="nearby-assistance" id="nearbyAssistance">
+
+    <div class="nearby-header">
+        <div>
+            <h2>Nearby Assistance</h2>
+            <p>Find emergency services around your current location.</p>
+        </div>
+        <span class="nearby-icon">📍</span>
+    </div>
+
+    <button id="findNearbyBtn" class="nearby-main-btn">
+        📍 Find Nearby Assistance
+    </button>
+
+    <p id="locationStatus" class="location-status">
+        Click the button to detect your location.
+    </p>
+
+    <div class="nearby-options">
+
+        <button class="nearby-card" data-place="police station">
+            🚔
+            <span>Police Stations</span>
+        </button>
+
+        <button class="nearby-card" data-place="hospital">
+            🏥
+            <span>Hospitals</span>
+        </button>
+
+        <button class="nearby-card" data-place="pharmacy">
+            💊
+            <span>Pharmacies</span>
+        </button>
+
+    </div>
+
+</section>
+
         <!-- BOTTOM INFORMATION -->
         <section class="bottom-section">
             <div class="bottom-card">
